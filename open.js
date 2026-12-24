@@ -8,11 +8,11 @@
   addEventListener('hashchange', () => location.reload());
 
   async function fetchGift() {
-    const reply = await fetch('./snow.bin', {credentials:'omit', referrerPolicy:'no-referrer'});
+    const reply = await fetch('./snow.bin?v=3', {credentials:'omit', referrerPolicy:'no-referrer'});
     if (!reply.ok) throw new Error('HTTP ' + reply.status);
     // The size reported by a proxy may refer to compressed bytes.
     // The reader yields decoded chunks. Authenticate the whole file with GCM.
-    const size = 13484165;
+    const size = 13654659;
     let data;
     if (!reply.body) {
       data = new Uint8Array(await reply.arrayBuffer());
